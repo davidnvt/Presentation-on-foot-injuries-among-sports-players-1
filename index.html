@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>IELTS Listening - Foot Injuries Presentation | Modern Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: linear-gradient(145deg, #eef2f5 0%, #e0e8ef 100%);
+            color: #1e2a3e;
+            padding: 1.5rem 1rem;
+            line-height: 1.45;
+            font-size: 0.9rem; /* base smaller */
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header-info {
+            text-align: center;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+        .header-info p {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        .header-info a {
+            color: #1e6f9f;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: 0.2s;
+        }
+        .header-info a:hover {
+            border-bottom-color: #1e6f9f;
+        }
+
+        .audio-section {
+            background: #ffffffdd;
+            backdrop-filter: blur(4px);
+            border-radius: 1.5rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
+        }
+        .audio-player {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 40px;
+            outline: none;
+        }
+
+        .exercise-section {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.5rem 1.5rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 12px 28px -8px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, #1a5d8c, #2c7cb6);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            border-left: 4px solid #2c7cb6;
+            padding-left: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .question-block {
+            background: #f9fbfd;
+            border-radius: 1.2rem;
+            padding: 0.9rem 1.2rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #2c7cb6;
+            transition: all 0.2s ease;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+        .question-block:hover {
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transform: translateY(-1px);
+        }
+
+        .q-num {
+            font-weight: 700;
+            font-size: 1rem;
+            background: #eef2fc;
+            display: inline-block;
+            width: 1.8rem;
+            text-align: center;
+            border-radius: 2rem;
+            color: #1e6f9f;
+            margin-right: 0.4rem;
+        }
+
+        .options-list {
+            list-style: none;
+            padding-left: 0.8rem;
+            margin-top: 0.6rem;
+        }
+        .options-list li {
+            margin: 0.5rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        input[type="radio"], input[type="checkbox"] {
+            accent-color: #2c7cb6;
+            width: 1rem;
+            height: 1rem;
+            cursor: pointer;
+        }
+
+        .feedback {
+            font-weight: 600;
+            margin-left: 0.3rem;
+            font-size: 0.85rem;
+        }
+
+        .btn-container {
+            text-align: center;
+            margin: 1.5rem 0 0.5rem;
+        }
+        .submit-btn {
+            background: linear-gradient(105deg, #1e6f9f, #2c8bc0);
+            border: none;
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 0.7rem 2rem;
+            border-radius: 2.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+            letter-spacing: 0.3px;
+        }
+        .submit-btn:hover {
+            transform: scale(1.02);
+            background: linear-gradient(105deg, #155f8a, #2478ac);
+        }
+
+        .hidden-content {
+            display: none;
+        }
+        .split-container {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+        .panel {
+            flex: 1;
+            min-width: 260px;
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            box-shadow: 0 12px 24px -10px rgba(0,0,0,0.08);
+            border: 1px solid #eef2f8;
+            height: auto;
+            max-height: 65vh;
+            overflow-y: auto;
+        }
+        .panel h2 {
+            font-size: 1.2rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            border-left: 4px solid #2c7cb6;
+            padding-left: 0.7rem;
+            background: none;
+            color: #1a5d8c;
+            background-clip: unset;
+            -webkit-background-clip: unset;
+        }
+
+        .transcript-line {
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.6rem;
+            border-bottom: 1px dashed #e2e8f0;
+            font-size: 0.85rem;
+        }
+        .speaker {
+            font-weight: 700;
+            color: #c44536;
+            min-width: 70px;
+            display: inline-block;
+            font-size: 0.85rem;
+        }
+        .line-text {
+            display: inline-block;
+            width: calc(100% - 80px);
+            vertical-align: top;
+            font-size: 0.85rem;
+        }
+        mark {
+            background: #fff2bf;
+            border-radius: 0.3rem;
+            padding: 0 0.2rem;
+            font-weight: 600;
+            color: #a65d00;
+        }
+
+        .vocab-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            font-size: 0.8rem;
+        }
+        .vocab-table th {
+            background: #eef3fc;
+            color: #1a5d8c;
+            padding: 0.6rem 0.6rem;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+            backdrop-filter: blur(4px);
+            border-bottom: 1px solid #cbdde9;
+            font-size: 0.85rem;
+        }
+        .vocab-table td {
+            padding: 0.6rem 0.5rem;
+            border-bottom: 1px solid #e9edf2;
+            vertical-align: top;
+            font-size: 0.8rem;
+        }
+        .ipa {
+            color: #5c6f87;
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+        }
+
+        .panel::-webkit-scrollbar {
+            width: 5px;
+        }
+        .panel::-webkit-scrollbar-track {
+            background: #eef2f5;
+            border-radius: 8px;
+        }
+        .panel::-webkit-scrollbar-thumb {
+            background: #b9cfec;
+            border-radius: 8px;
+        }
+
+        @media (max-width: 850px) {
+            body {
+                padding: 1rem;
+                font-size: 0.85rem;
+            }
+            .split-container {
+                flex-direction: column;
+            }
+            .panel {
+                max-height: 55vh;
+            }
+            .exercise-section {
+                padding: 1rem;
+            }
+            .line-text {
+                width: 100%;
+                display: block;
+                margin-top: 0.2rem;
+            }
+            .speaker {
+                display: block;
+                width: auto;
+            }
+        }
+
+        .score-badge {
+            background: linear-gradient(120deg, #27ae60, #2ecc71);
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border-radius: 2rem;
+            color: white;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+        .header-info h3 {
+            color: #27ae60;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+<div class="main-container">
+    <div class="header-info">
+        <p style="font-size: 1rem; font-weight: 600;">👩‍🏫 Giáo viên hướng dẫn: <strong>Nguyễn Văn Thắng</strong></p>
+        <p><a href="https://www.facebook.com/nvtielts/" target="_blank" style="font-weight: 500;">📘 facebook.com/nvtielts/</a></p>
+    </div>
+
+    <div class="audio-section">
+        <audio class="audio-player" controls>
+            <source src="AudioTrack 03.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+    </div>
+
+    <div class="exercise-section">
+        <h2>🎧 SECTION 3: Questions 21–30</h2>
+        
+        <div class="question-block">
+            <p><span class="q-num">21</span> John and Cath's presentation plans are different in:</p>
+            <ul class="options-list">
+                <li><input type="radio" name="q21" value="A"> A. the examples used. <span id="f21" class="feedback"></span></li>
+                <li><input type="radio" name="q21" value="B"> B. the order of information.</li>
+                <li><input type="radio" name="q21" value="C"> C. the main points made.</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><span class="q-num">22</span> What do the students agree about the anatomy section of their presentation?</p>
+            <ul class="options-list">
+                <li><input type="radio" name="q22" value="A"> A. It would be better if Cath spoke about it. <span id="f22" class="feedback"></span></li>
+                <li><input type="radio" name="q22" value="B"> B. It should be kept quite short.</li>
+                <li><input type="radio" name="q22" value="C"> C. It should be based on information from the internet.</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><span class="q-num">23</span> What do the students agree to include in the last section?</p>
+            <ul class="options-list">
+                <li><input type="radio" name="q23" value="A"> A. visuals of injuries. <span id="f23" class="feedback"></span></li>
+                <li><input type="radio" name="q23" value="B"> B. demonstrations of treatment.</li>
+                <li><input type="radio" name="q23" value="C"> C. interviews with patients.</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><span class="q-num">24</span> What is said about the different types of heel injury?</p>
+            <ul class="options-list">
+                <li><input type="radio" name="q24" value="A"> A. Diagnosis is straightforward. <span id="f24" class="feedback"></span></li>
+                <li><input type="radio" name="q24" value="B"> B. They are expensive to treat.</li>
+                <li><input type="radio" name="q24" value="C"> C. Some are more serious than others.</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><span class="q-num">25</span> On the subject of causes of heel injuries, the students agree to:</p>
+            <ul class="options-list">
+                <li><input type="radio" name="q25" value="A"> A. focus on a single reason. <span id="f25" class="feedback"></span></li>
+                <li><input type="radio" name="q25" value="B"> B. reject certain approaches.</li>
+                <li><input type="radio" name="q25" value="C"> C. use a source written by their professor.</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><span class="q-num">26</span> What does Cath say about stretching as a treatment?</p>
+            <ul class="options-list">
+                <li><input type="radio" name="q26" value="A"> A. It is potentially risky. <span id="f26" class="feedback"></span></li>
+                <li><input type="radio" name="q26" value="B"> B. It is commonly confused with strengthening.</li>
+                <li><input type="radio" name="q26" value="C"> C. It is the least effective part of treatment.</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>Questions <span class="q-num">27</span> & <span class="q-num">28</span>:</strong> Which TWO techniques did the female runner find useful? (Pick A-E)</p>
+            <ul class="options-list">
+                <li><input type="checkbox" class="q27-28" value="A"> A. massage <span id="f27" class="feedback"></span></li>
+                <li><input type="checkbox" class="q27-28" value="B"> B. ultrasound</li>
+                <li><input type="checkbox" class="q27-28" value="C"> C. rest</li>
+                <li><input type="checkbox" class="q27-28" value="D"> D. balancing exercises</li>
+                <li><input type="checkbox" class="q27-28" value="E"> E. ice</li>
+            </ul>
+        </div>
+
+        <div class="question-block">
+            <p><strong>Questions <span class="q-num">29</span> & <span class="q-num">30</span>:</strong> Which TWO sports did the male sprinter find most effective? (Pick A-E)</p>
+            <ul class="options-list">
+                <li><input type="checkbox" class="q29-30" value="A"> A. swimming <span id="f29" class="feedback"></span></li>
+                <li><input type="checkbox" class="q29-30" value="B"> B. weight-training</li>
+                <li><input type="checkbox" class="q29-30" value="C"> C. running on grass</li>
+                <li><input type="checkbox" class="q29-30" value="D"> D. cycling</li>
+                <li><input type="checkbox" class="q29-30" value="E"> E. jumping</li>
+            </ul>
+        </div>
+
+        <div class="btn-container">
+            <button class="submit-btn" onclick="checkAnswers()">✨ Nộp bài & Xem Transcript ✨</button>
+        </div>
+    </div>
+
+    <div id="result-area" class="hidden-content">
+        <div class="header-info" style="border-top: none; background: #ffffffcc;">
+            <div class="score-badge">🏆 Tổng điểm: <span id="score">0</span>/10</div>
+        </div>
+
+        <div class="split-container">
+            <div class="panel">
+                <h2>📜 Full Transcript</h2>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">I've had a look at your draft presentation plan and compared it with mine-cath and we seem to have the same basic structure. We've both included the same three main sections that's the anatomy of the foot, the injuries and the treatment and we've organised our presentations in the same way. But the types of sports we've chosen to illustrate the possible injuries <mark>aren't the same</mark>.</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">I'll deal with the anatomy bit. I've got notes and a handout on that from Professor Gilligan's lecture.</span></div>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">Oh, I was hoping to do that. I've downloaded some useful stuff. I do think we should <mark>limit this section</mark> though. We don't want to spend much time on anatomy when the main focus is on the treatment.</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">That's true, but in the last section maybe the two of us could <mark>show how some of these therapies actually work</mark>. I could be the patient and you could do the treatment.</span></div>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">Hmm, good idea, because it's hard to find pictures, as injuries are mostly internal. It would be good to hear some first-hand accounts from injured athletes too.</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">Yeah, but we don't have time.</span></div>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">No. Should we then discuss different types of heel injury? It's worth pointing out that these <mark>vary enormously in how bad they are</mark>. It might be just a pulled muscle or a bone injury which needs surgery, sometimes only an expert can tell the difference.</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">Excellent. I'll do the slides on that. Leave that one to me.</span></div>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">Now, what about causes of heel injuries?</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">Well, it's easy enough to list them: overuse, improper footwear…</span></div>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">Yes, incorrect running style.</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">They're all relevant, but for simplicity, let's <mark>just pick one cause</mark>. Say, stuff about changing your training habit suddenly. You mean like, suddenly doing a lot of mountain training?</span></div>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">Yes, that's a good idea. And there was research on that in the latest edition of Physio Journal, wasn't there? Professor Gilligan recommended it to us.</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">Er, you can leave the bit on stretching techniques to me. I really like all that stuff.</span></div>
+                <div class="transcript-line"><span class="speaker">John:</span><span class="line-text">So what's going to be your approach there?</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">Well, I'll summarise all the various techniques with visual support and then I'll make the point that the stretching should be carefully managed. Obviously you have to be careful not to over stretch and to stretch only when your muscles are warmed up. Otherwise you <mark>could do yourself more harm than good</mark>. It's also important that on a supervised programme stretching is later on combined with balance exercises, which stretch and also strengthen the muscles.</span></div>
+                <div class="transcript-line"><span class="speaker">Cath:</span><span class="line-text">Okay then.</span></div>
+                <div class="transcript-line"><span class="speaker">Man:</span><span class="line-text">It's always useful to have some information on case studies at the end, in case we're sure there's a material. Did you manage to find anything?</span></div>
+                <div class="transcript-line"><span class="speaker">Woman:</span><span class="line-text">Yes, a female runner in her 30s talking about her treatment for a swollen heel. Initially she rested the injury. This did help to reduce the swelling, although it was still a little bit uncomfortable. Then she applied an <mark>ice pack</mark> to the injury twice a day.</span></div>
+                <div class="transcript-line"><span class="speaker">Man:</span><span class="line-text">Did that work?</span></div>
+                <div class="transcript-line"><span class="speaker">Woman:</span><span class="line-text">Well, she persisted with this treatment for the first month but decided it wasn't helping. After this period she was shown how to use deep tissue <mark>massage</mark> techniques and was surprised at how much freedom of movement this created in her foot.</span></div>
+                <div class="transcript-line"><span class="speaker">Man:</span><span class="line-text">Wasn't she having ultrasound treatment?</span></div>
+                <div class="transcript-line"><span class="speaker">Woman:</span><span class="line-text">Yes, she was having sessions at the hospital but she remained unconvinced about its value. As she felt the same about the balancing exercises she was prescribed.</span></div>
+                <div class="transcript-line"><span class="speaker">Man:</span><span class="line-text">Okay, that's it.</span></div>
+                <div class="transcript-line"><span class="speaker">Man:</span><span class="line-text">I looked at the aftercare program of a male sprinter who was allowed to do some sports activity as part of his rehabilitation. After four months of treatment, he did some light running on grass, wearing shoes that gave plenty of support to his injured heel.</span></div>
+                <div class="transcript-line"><span class="speaker">Woman:</span><span class="line-text">So, it didn't hurt.</span></div>
+                <div class="transcript-line"><span class="speaker">Man:</span><span class="line-text">Well, he found the heel was sore afterwards, and the same happened with some jumping exercises he was asked to try.</span></div>
+                <div class="transcript-line"><span class="speaker">Woman:</span><span class="line-text">Did he go to the gym and use weights?</span></div>
+                <div class="transcript-line"><span class="speaker">Man:</span><span class="line-text">Yes, after a few weeks, and if he used <mark>light weights</mark>, he could train without pain. He also tried <mark>cycling</mark> and found this beneficial, as his foot was not making contact with the ground. He expected a similar result with swimming, but found the repetitive kicking motion was actually aggravating the injury.</span></div>
+            </div>
+
+            <div class="panel">
+                <h2>📖 Vocabulary & IPA</h2>
+                <table class="vocab-table">
+                    <thead>
+                        <tr><th>Word / Phrase</th><th>IPA</th><th>Meaning (Tiếng Việt)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>draft</td><td class="ipa">/dræft/</td><td>phác thảo, bản nháp</td></tr>
+                        <tr><td>anatomy</td><td class="ipa">/əˈnætəmi/</td><td>sự giải phẫu, bộ xương</td></tr>
+                        <tr><td>therapy</td><td class="ipa">/ˈθerəpi/</td><td>sự trị liệu</td></tr>
+                        <tr><td>vary</td><td class="ipa">/ˈveri/</td><td>biến đổi, thay đổi</td></tr>
+                        <tr><td>enormous</td><td class="ipa">/ɪˈnɔːrməs/</td><td>to lớn, khổng lồ</td></tr>
+                        <tr><td>improper</td><td class="ipa">/ɪmˈprɑːpər/</td><td>không đúng đắn, không hợp lý</td></tr>
+                        <tr><td>stretch</td><td class="ipa">/stretʃ/</td><td>kéo dài ra, duỗi ra</td></tr>
+                        <tr><td>a swollen heel</td><td class="ipa">/ˈswoʊlən hiːl/</td><td>gót chân bị sưng</td></tr>
+                        <tr><td>swelling</td><td class="ipa">/ˈswelɪŋ/</td><td>sự sưng lên</td></tr>
+                        <tr><td>an ice pack</td><td class="ipa">/aɪs pæk/</td><td>túi chườm đá</td></tr>
+                        <tr><td>persist with</td><td class="ipa">/pərˈsɪst wɪð/</td><td>kiên trì với</td></tr>
+                        <tr><td>ultrasound</td><td class="ipa">/ˈʌltrəsaʊnd/</td><td>sóng siêu âm</td></tr>
+                        <tr><td>prescribe</td><td class="ipa">/prɪˈskraɪb/</td><td>kê đơn</td></tr>
+                        <tr><td>sprinter</td><td class="ipa">/ˈsprɪntər/</td><td>người chạy nước rút</td></tr>
+                        <tr><td>rehabilitation</td><td class="ipa">/ˌriːəˌbɪlɪˈteɪʃn/</td><td>sự hồi phục</td></tr>
+                        <tr><td>sore</td><td class="ipa">/sɔːr/</td><td>sưng lên, đau nhức</td></tr>
+                        <tr><td>aggravate</td><td class="ipa">/ˈæɡrəveɪt/</td><td>làm tệ thêm</td></tr>
+                        <tr><td>illustration</td><td class="ipa">/ˌɪləˈstreɪʃn/</td><td>ví dụ minh họa</td></tr>
+                        <tr><td>deep tissue</td><td class="ipa">/diːp ˈtɪʃuː/</td><td>mô sâu (massage)</td></tr>
+                        <tr><td>beneficial</td><td class="ipa">/ˌbenɪˈfɪʃl/</td><td>có lợi</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const keys = {
+        q21: "A", q22: "B", q23: "B", q24: "C", q25: "A", q26: "A",
+        q27_28: ["A", "E"],
+        q29_30: ["B", "D"]
+    };
+
+    function checkAnswers() {
+        let score = 0;
+        ["q21", "q22", "q23", "q24", "q25", "q26"].forEach(q => {
+            const sel = document.querySelector(`input[name="${q}"]:checked`);
+            const fb = document.getElementById("f" + q.substring(1));
+            fb.style.display = "inline";
+            if (sel && sel.value === keys[q]) { score++; fb.innerHTML = " ✅"; fb.className = "feedback correct-msg"; }
+            else { fb.innerHTML = " ❌ (" + keys[q] + ")"; fb.className = "feedback incorrect-msg"; }
+        });
+
+        const sel27 = Array.from(document.querySelectorAll('.q27-28:checked')).map(e => e.value);
+        const fb27 = document.getElementById('f27');
+        fb27.style.display = "inline";
+        let sub27 = 0;
+        sel27.forEach(v => { if(keys.q27_28.includes(v)) sub27++; });
+        score += sub27;
+        fb27.innerHTML = sub27 === 2 ? " ✅" : (sub27 === 1 ? " ⚠️ (1/2)" : " ❌ (A, E)");
+        fb27.className = sub27 > 0 ? "feedback correct-msg" : "feedback incorrect-msg";
+
+        const sel29 = Array.from(document.querySelectorAll('.q29-30:checked')).map(e => e.value);
+        const fb29 = document.getElementById('f29');
+        fb29.style.display = "inline";
+        let sub29 = 0;
+        sel29.forEach(v => { if(keys.q29_30.includes(v)) sub29++; });
+        score += sub29;
+        fb29.innerHTML = sub29 === 2 ? " ✅" : (sub29 === 1 ? " ⚠️ (1/2)" : " ❌ (B, D)");
+        fb29.className = sub29 > 0 ? "feedback correct-msg" : "feedback incorrect-msg";
+
+        document.getElementById('score').innerText = score;
+        const resultDiv = document.getElementById('result-area');
+        resultDiv.style.display = 'block';
+        setTimeout(() => {
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    }
+</script>
+</body>
+</html>
